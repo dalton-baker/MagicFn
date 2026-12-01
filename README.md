@@ -1,5 +1,15 @@
 # MagicFn
 
+> [!NOTE]
+> **This is a fork of [Aezakme/MagicFn](https://github.com/Aezakme/MagicFn).** Changes in this fork:
+>
+> - **Magic Keyboard without Touch ID, USB-C (`05AC:0320`)** — the driver INF and the installer now bind to `PID_0320` as well as `PID_0321`. Report bit `0x08` (AL Terminal Lock in the keyboard's report descriptor) now counts as the Lock button alongside `0x04`.
+> - **Windows 10** — the original INF pulled its services from `WUDFRD.inf` and `MsHidUmdf.inf`, which exist only on Windows 11; on Windows 10 the keyboard stayed on `hidusb` and failed to start (code 10). The INF now declares `mshidumdf` as the function service and `WUDFRd` as a lower filter itself, the layout of Microsoft's `vhidmini2` sample. Tested on Windows 10 22H2 (19045) with a `PID_0320` keyboard.
+> - **Build** — `driver\build.ps1` works with Visual Studio 2026 and WDK 10.0.26100, which ships build tasks for Visual Studio 2022 only.
+> - **Prebuilt files** — `MagicFnSetup.exe` and `driver\package` are rebuilt from this fork and signed with this fork's own `MagicFn driver signing` certificate, not the upstream one.
+>
+> Not checked yet on `PID_0320`: which bit the Lock key actually sends. Not retested on Windows 11 or `PID_0321` after the INF change.
+
 The Fn key, the whole top row, brightness and the Lock button for the Apple Magic Keyboard on Windows — with its own user-mode driver and one tray program.
 
 Tested on a Magic Keyboard with Touch ID, USB-C (`VID_05AC` `PID_0321`) over a cable, Windows 11 23H2, external monitor on DisplayPort. Also supports the Magic Keyboard without Touch ID, USB-C (`PID_0320`), which has no `MI_02` interface.
